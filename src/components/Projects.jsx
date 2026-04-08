@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-
+import storeImg from "../assets/store.png";
+import carImg from "../assets/locationVoiture.png";
+import healthcareImg from "../assets/healthcare.png";
+import expenseImg from "../assets/ExpenseTracker.png";
 const ProjectCard = ({
   title,
   description,
@@ -27,7 +30,7 @@ const ProjectCard = ({
     >
       {/* Image Container */}
       <div className="relative h-64 bg-dark-secondary overflow-hidden">
-        {image && (image.startsWith('/') || image.startsWith('http')) ? (
+        {image && image.startsWith('http') ? (
           <img 
             src={image} 
             alt={title} 
@@ -99,45 +102,45 @@ const ProjectCard = ({
 };
 
 export const Projects = () => {
-  const projects = [
-    {
-      title: "Noura Couture Website",
-      description:
-        "A premium e-commerce platform for a fashion atelier. Features a luxury UI/UX design with a smooth shopping experience and product management.",
-      technologies: ["MongoDB", "Express.js", "React.js", "Node.js"],
-      image: "../public/store.png",
-      githubLink: "https://github.com/l9iirch-hub/store-noura",
-      liveLink: null,
-    },
-    {
-      title: "Car Rental Web App",
-      description:
-        "Full-stack vehicle reservation system with a comprehensive admin dashboard for fleet management and booking tracking.",
-      technologies: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
-      image: "../public/location voiture.png",
-      githubLink: "https://github.com/l9iirch-hub",
-      liveLink: null,
-    },
-    {
-      title: "Healthcare Pre-Admission",
-      description:
-        "Healthcare management system with real-time patient monitoring and interactive dashboards to streamline medical workflows and improve patient care.",
-      technologies: ["JavaScript", "HTML", "CSS", "UI/UX"],
-      image: "../public/healthcare.png",
-      githubLink:
-        "https://github.com/l9iirch-hub/Brief-Classe-MERN-HealthCare-parte-2",
-      liveLink: null,
-    },
-    {
-      title: "Expence-Tracker",
-      description:
-        "Expense tracking system with real-time transaction monitoring and interactive dashboards to streamline personal finance management.",
-      technologies: ["JavaScript", "Node.js", "Express.js", "MongoDB"],
-      image: "../public/Expense Tracker.png",
-      githubLink: "https://github.com/l9iirch-hub/Expence-Tracker",
-      liveLink: null,
-    },
-  ];
+ const projects = [
+  {
+    title: "Noura Couture Website",
+    description:
+      "A premium e-commerce platform for a fashion atelier. Features a luxury UI/UX design with a smooth shopping experience and product management.",
+    technologies: ["MongoDB", "Express.js", "React.js", "Node.js"],
+    image: storeImg,
+    githubLink: "https://github.com/l9iirch-hub/store-noura",
+    liveLink: null,
+  },
+  {
+    title: "Car Rental Web App",
+    description:
+      "Full-stack vehicle reservation system with a comprehensive admin dashboard for fleet management and booking tracking.",
+    technologies: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
+    image: carImg,
+    githubLink: "https://github.com/l9iirch-hub",
+    liveLink: null,
+  },
+  {
+    title: "Healthcare Pre-Admission",
+    description:
+      "Healthcare management system with real-time patient monitoring and interactive dashboards to streamline medical workflows and improve patient care.",
+    technologies: ["JavaScript", "HTML", "CSS", "UI/UX"],
+    image: healthcareImg,
+    githubLink:
+      "https://github.com/l9iirch-hub/Brief-Classe-MERN-HealthCare-parte-2",
+    liveLink: null,
+  },
+  {
+    title: "Expence-Tracker",
+    description:
+      "Expense tracking system with real-time transaction monitoring and interactive dashboards to streamline personal finance management.",
+    technologies: ["JavaScript", "Node.js", "Express.js", "MongoDB"],
+    image: expenseImg,
+    githubLink: "https://github.com/l9iirch-hub/Expence-Tracker",
+    liveLink: null,
+  },
+];
 
   return (
     <section className="py-20 px-4 relative">
