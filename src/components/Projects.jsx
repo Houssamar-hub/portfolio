@@ -11,6 +11,8 @@ const ProjectCard = ({
   index,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+  console.log(typeof image);
+  
 
   return (
     <motion.div
@@ -25,9 +27,21 @@ const ProjectCard = ({
     >
       {/* Image Container */}
       <div className="relative h-64 bg-dark-secondary overflow-hidden">
-        <div className="w-full h-full bg-gradient-to-br from-blue-neon/20 to-blue-light/20 flex items-center justify-center text-6xl font-bold text-blue-neon/30">
-          {image}
-        </div>
+        {image && (image.startsWith('/') || image.startsWith('http')) ? (
+          <img 
+            src={image} 
+            alt={title} 
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-blue-neon/20 to-blue-light/20 flex items-center justify-center text-6xl font-bold text-blue-neon/30">
+            <img 
+            src={image} 
+            alt={title} 
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          </div>
+        )}
 
         {/* Overlay on hover */}
         <motion.div
@@ -88,33 +102,38 @@ export const Projects = () => {
   const projects = [
     {
       title: "Noura Couture Website",
-      description: "A premium e-commerce platform for a fashion atelier. Features a luxury UI/UX design with a smooth shopping experience and product management.",
+      description:
+        "A premium e-commerce platform for a fashion atelier. Features a luxury UI/UX design with a smooth shopping experience and product management.",
       technologies: ["MongoDB", "Express.js", "React.js", "Node.js"],
-      image: "👗",
+      image: "../public/store.png",
       githubLink: "https://github.com/l9iirch-hub/store-noura",
       liveLink: null,
     },
     {
       title: "Car Rental Web App",
-      description: "Full-stack vehicle reservation system with a comprehensive admin dashboard for fleet management and booking tracking.",
+      description:
+        "Full-stack vehicle reservation system with a comprehensive admin dashboard for fleet management and booking tracking.",
       technologies: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
-      image: "🚗",
+      image: "../public/location voiture.png",
       githubLink: "https://github.com/l9iirch-hub",
       liveLink: null,
     },
     {
       title: "Healthcare Pre-Admission",
-      description: "Expense tracking system with real-time transaction monitoring and interactive dashboards to streamline personal finance management.",
+      description:
+        "Healthcare management system with real-time patient monitoring and interactive dashboards to streamline medical workflows and improve patient care.",
       technologies: ["JavaScript", "HTML", "CSS", "UI/UX"],
-      image: "🏥",
-      githubLink: "https://github.com/l9iirch-hub/Brief-Classe-MERN-HealthCare-parte-2",
+      image: "../public/healthcare.png",
+      githubLink:
+        "https://github.com/l9iirch-hub/Brief-Classe-MERN-HealthCare-parte-2",
       liveLink: null,
     },
     {
       title: "Expence-Tracker",
-      description: "Engaging web-based quiz application with real-time score tracking and dynamic question logic.",
+      description:
+        "Expense tracking system with real-time transaction monitoring and interactive dashboards to streamline personal finance management.",
       technologies: ["JavaScript", "Node.js", "Express.js", "MongoDB"],
-      image: "🎮",
+      image: "../public/Expense Tracker.png",
       githubLink: "https://github.com/l9iirch-hub/Expence-Tracker",
       liveLink: null,
     },
@@ -131,6 +150,7 @@ export const Projects = () => {
           viewport={{ once: true }}
         >
           Featured <span>Projects</span>
+  
         </motion.h2>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
