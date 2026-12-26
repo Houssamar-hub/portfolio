@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { Briefcase, ChevronDown, GraduationCap, Laptop, ScrollText } from "lucide-react";
 
 const TimelineItem = ({
   title,
   company,
   date,
   description,
-  icon,
+  icon: Icon,
   isEducation,
   index,
 }) => {
@@ -23,7 +24,7 @@ const TimelineItem = ({
       {/* Timeline dot */}
       <div className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-0 z-10">
         <motion.div
-          className="w-4 h-4 rounded-full border-4 border-dark-bg bg-blue-neon"
+          className="w-4 h-4 rounded-full border-4 border-ink bg-accent"
           whileHover={{ scale: 1.5 }}
           whileInView={{ scale: 1 }}
         />
@@ -34,16 +35,18 @@ const TimelineItem = ({
         className={`${index % 2 === 0 ? "md:mr-auto md:pr-8 md:w-1/2" : "md:ml-auto md:pl-8 md:w-1/2"} w-full px-4 mb-8`}
       >
         <motion.div
-          className="glass rounded-lg p-6 cursor-pointer"
+          className="glass rounded-2xl p-6 cursor-pointer"
           whileHover={{ scale: 1.05 }}
           onClick={() => setIsExpanded(!isExpanded)}
         >
           {/* Icon */}
-          <div className="text-3xl mb-3">{icon}</div>
+          <div className="w-11 h-11 mb-4 rounded-xl grid place-items-center bg-gradient-to-br from-violet-600/40 to-cyan-500/30 border border-white/10">
+            <Icon className="w-5 h-5 text-white" strokeWidth={1.75} />
+          </div>
 
           {/* Header */}
-          <h3 className="text-xl font-bold text-blue-neon">{title}</h3>
-          <p className="text-blue-light font-semibold">{company}</p>
+          <h3 className="text-xl font-bold text-accent">{title}</h3>
+          <p className="text-accent2 font-semibold">{company}</p>
           <p className="text-gray-400 text-sm">{date}</p>
 
           {/* Description */}
@@ -63,11 +66,11 @@ const TimelineItem = ({
 
           {/* Expand indicator */}
           <motion.div
-            className="text-blue-neon text-sm mt-3 flex items-center gap-2 cursor-pointer hover:gap-3 transition-all"
+            className="text-accent text-sm mt-3 flex items-center gap-2 cursor-pointer hover:gap-3 transition-all"
             animate={{ rotate: isExpanded ? 180 : 0 }}
           >
             <span>{isExpanded ? "Show less" : "Show more"}</span>
-            <span>▼</span>
+            <ChevronDown className="w-4 h-4" />
           </motion.div>
         </motion.div>
       </div>
@@ -83,7 +86,7 @@ export const Experience = () => {
       date: "Ongoing",
       description:
         "Specialized in graphic design, professional photo retouching with Photoshop, and visual content montage for digital platforms.",
-      icon: "🎨",
+      icon: Briefcase,
       isEducation: false,
     },
     {
@@ -92,7 +95,7 @@ export const Experience = () => {
       date: "2025 - 2026",
       description:
         "Currently pursuing advanced studies in software engineering and modern web architectures.",
-      icon: "🎓",
+      icon: GraduationCap,
       isEducation: true,
     },
     {
@@ -101,7 +104,7 @@ export const Experience = () => {
       date: "2023 - 2025",
       description:
         "Obtained a Specialized Technician diploma in Digital Development, focusing on full-stack web and database technologies.",
-      icon: "💻",
+      icon: Laptop,
       isEducation: true,
     },
     {
@@ -110,7 +113,7 @@ export const Experience = () => {
       date: "Completed",
       description:
         "Solid foundation in scientific principles and problem-solving.",
-      icon: "📜",
+      icon: ScrollText,
       isEducation: true,
     },
   ];
@@ -118,8 +121,11 @@ export const Experience = () => {
   return (
     <section className="py-20 px-4 relative">
       <div className="max-w-4xl mx-auto">
+        <div className="text-center">
+          <span className="eyebrow">04 — Journey</span>
+        </div>
         <motion.h2
-          className="section-title"
+          className="section-title mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -131,7 +137,7 @@ export const Experience = () => {
         {/* Timeline */}
         <div className="relative pt-8">
           {/* Center line */}
-          <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-neon via-blue-light to-dark-bg opacity-30" />
+          <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-accent via-accent2 to-ink opacity-30" />
 
           {experience.map((item, index) => (
             <TimelineItem key={index} {...item} index={index} />

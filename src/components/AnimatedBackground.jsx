@@ -1,82 +1,48 @@
-import { Canvas } from "@react-three/fiber";
-import { useRef, useMemo } from "react";
-import { useFrame } from "@react-three/fiber";
-import * as THREE from "three";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Stars } from "@react-three/drei";
+import { useRef } from "react";
 
-const ParticlesBackground = () => {
-  const groupRef = useRef();
+const StarField = () => {
+  const ref = useRef();
 
-  const particlesCount = 400;
-  const particles = useMemo(() => {
-    const particlesArray = new Float32Array(particlesCount * 3);
-    for (let i = 0; i < particlesCount * 3; i += 3) {
-      particlesArray[i] = (Math.random() - 0.5) * 200;
-      particlesArray[i + 1] = (Math.random() - 0.5) * 200;
-      particlesArray[i + 2] = (Math.random() - 0.5) * 200;
-    }
-    return particlesArray;
-  }, []);
-
-  useFrame(() => {
-    if (groupRef.current) {
-      groupRef.current.rotation.x += 0.0001;
-      groupRef.current.rotation.y += 0.0001;
-    }
+  useFrame((state, delta) => {
+    if (!ref.current) return;
+    ref.current.rotation.y += delta * 0.01;
+    ref.current.rotation.x += (state.pointer.y * 0.08 - ref.current.rotation.x) * 0.02;
+    ref.current.rotation.z += (state.pointer.x * 0.05 - ref.current.rotation.z) * 0.02;
   });
 
   return (
-    <group ref={groupRef}>
-      <points>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={particlesCount}
-            array={particles}
-            itemSize={3}
-          />
-        </bufferGeometry>
-        <pointsMaterial
-          size={0.5}
-          color="#00d4ff"
-          opacity={0.8}
-          sizeAttenuation={true}
-        />
-      </points>
-
-      {/* 3D Cube */}
-      <mesh position={[0, 0, 0]} rotation={[0.5, 0.5, 0]}>
-        <boxGeometry args={[30, 30, 30]} />
-        <meshBasicMaterial
-          color="#00d4ff"
-          wireframe={true}
-          transparent={true}
-          opacity={0.2}
-        />
-      </mesh>
-
-      {/* Rotating Torus */}
-      <mesh position={[40, 0, 0]} rotation={[0, 0, 0]}>
-        <torusGeometry args={[15, 5, 16, 32]} />
-        <meshBasicMaterial color="#0099ff" wireframe={true} opacity={0.3} />
-      </mesh>
-
-      {/* Another Torus */}
-      <mesh position={[-40, 0, 0]} rotation={[1, 0, 0]}>
-        <torusGeometry args={[15, 5, 16, 32]} />
-        <meshBasicMaterial color="#00d4ff" wireframe={true} opacity={0.3} />
-      </mesh>
+    <group ref={ref}>
+      <Stars radius={90} depth={60} count={3500} factor={4} saturation={0.6} fade speed={0.6} />
     </group>
   );
 };
 
 export const AnimatedBackground = () => {
   return (
-    <div className="fixed inset-0 -z-10 w-full h-full bg-gradient-to-b from-dark-bg via-dark-secondary to-dark-bg">
-      <Canvas
-        camera={{ position: [0, 0, 100], fov: 75 }}
-        style={{ background: "transparent" }}
-      >
-        <ParticlesBackground />
+    <div className="fixed inset-0 -z-10 overflow-hidden bg-ink">
+      {/* Aurora blobs */}
+      <div className="absolute -top-40 -left-40 w-[42rem] h-[42rem] rounded-full bg-violet-600/25 blur-[140px] animate-float-slow" />
+      <div className="absolute top-1/3 -right-40 w-[36rem] h-[36rem] rounded-full bg-cyan-500/15 blur-[140px] animate-float" />
+      <div className="absolute -bottom-40 left-1/4 w-[38rem] h-[38rem] rounded-full bg-pink-500/15 blur-[150px] animate-float-slow" />
+
+      {/* Perspective grid */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-[55vh] opacity-[0.12]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(167,139,250,0.9) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,0.9) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+          transform: "perspective(600px) rotateX(60deg)",
+          transformOrigin: "bottom",
+          maskImage: "linear-gradient(to top, black, transparent)",
+          WebkitMaskImage: "linear-gradient(to top, black, transparent)",
+        }}
+      />
+
+      <Canvas camera={{ position: [0, 0, 1] }} dpr={[1, 1.5]} gl={{ antialias: false, alpha: true }}>
+        <StarField />
       </Canvas>
     </div>
   );

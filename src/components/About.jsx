@@ -1,127 +1,143 @@
 import { motion } from "framer-motion";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Float, MeshTransmissionMaterial } from "@react-three/drei";
 import { useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { Brain, Check, GraduationCap, MapPin, Palette } from "lucide-react";
+import TiltCard from "./TiltCard";
 
-const AnimatedAvatar = () => {
-  const meshRef = useRef();
-
-  useFrame(() => {
-    if (meshRef.current) {
-      meshRef.current.rotation.y += 0.005;
+const GlassCube = () => {
+  const ref = useRef();
+  useFrame((_, delta) => {
+    if (ref.current) {
+      ref.current.rotation.y += delta * 0.4;
+      ref.current.rotation.x += delta * 0.15;
     }
   });
 
   return (
-    <group>
-      <mesh ref={meshRef}>
-        <icosahedronGeometry args={[1.5, 4]} />
-        <meshBasicMaterial
-          color="#00d4ff"
-          wireframe={true}
-          transparent={true}
-          opacity={0.8}
-        />
-      </mesh>
-      <mesh position={[0, -0.5, 0]}>
-        <torusGeometry args={[2, 0.5, 16, 20]} />
-        <meshBasicMaterial color="#0099ff" wireframe={true} opacity={0.5} />
-      </mesh>
-    </group>
+    <Float speed={2} floatIntensity={1.5}>
+      <group ref={ref}>
+        <mesh>
+          <boxGeometry args={[1.8, 1.8, 1.8]} />
+          <MeshTransmissionMaterial
+            thickness={0.6}
+            roughness={0.05}
+            transmission={1}
+            ior={1.4}
+            chromaticAberration={0.6}
+            backside
+            color="#c4b5fd"
+          />
+        </mesh>
+        <mesh>
+          <icosahedronGeometry args={[0.6, 0]} />
+          <meshStandardMaterial color="#22d3ee" emissive="#0891b2" emissiveIntensity={0.8} wireframe />
+        </mesh>
+      </group>
+    </Float>
   );
 };
 
-export const About = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
+const facts = [
+  { icon: GraduationCap, title: "ENAA · 3rd year", text: "IT engineering & modern web architecture" },
+  { icon: Brain, title: "Problem solver", text: "From database schema to pixel-perfect UI" },
+  { icon: Palette, title: "Designer's eye", text: "Photoshop, branding & motion" },
+  { icon: MapPin, title: "Based in Morocco", text: "Building products with local impact" },
+];
 
-  const itemVariants = {
-    hidden: { opacity: 0, x: -30 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.8 },
-    },
-  };
+const strengths = [
+  "MERN & TypeScript full-stack apps",
+  "Multi-tenant SaaS & ERP architecture",
+  "Cross-platform mobile with Expo & Flutter",
+  "AI integrations (Gemini, Claude, voice)",
+];
 
-  return (
-    <section className="py-20 px-4 relative">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          className="section-title inline-block w-full"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
+export const About = () => (
+  <section className="py-28 px-4 relative">
+    <div className="max-w-7xl mx-auto">
+      <motion.div
+        className="text-center mb-16"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+      >
+        <span className="eyebrow">01 — About</span>
+        <h2 className="section-title">
           <span>About</span> Me
-        </motion.h2>
+        </h2>
+      </motion.div>
+
+      <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="space-y-6"
+        >
+          <p className="text-lg text-slate-300 leading-relaxed">
+            I&apos;m a results-driven developer in my <strong className="text-white">3rd year at ENAA</strong>,
+            specialized in <strong className="text-white">Digital Development</strong>. I bridge the gap between
+            robust backend logic and beautiful, intuitive interfaces.
+          </p>
+          <p className="text-lg text-slate-400 leading-relaxed">
+            I don&apos;t just write code — I ship products. Multi-tenant SaaS, ERPs for real businesses,
+            e-commerce stores and humanitarian mobile apps. I enjoy turning complex problems into smooth
+            experiences.
+          </p>
+
+          <ul className="grid sm:grid-cols-2 gap-3 pt-2">
+            {strengths.map((s, i) => (
+              <motion.li
+                key={s}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="glass rounded-xl px-4 py-3 text-sm text-slate-200 flex items-start gap-2.5"
+              >
+                <Check className="w-4 h-4 mt-0.5 shrink-0 text-accent2" />
+                {s}
+              </motion.li>
+            ))}
+          </ul>
+        </motion.div>
 
         <motion.div
-          className="grid md:grid-cols-2 gap-12 items-center"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+          className="relative"
         >
-          {/* Left - Text */}
-          <motion.div variants={itemVariants} className="space-y-6">
-            <p className="text-lg text-gray-300 leading-relaxed">
-              I am a results-driven IT student currently in my 3rd year at{" "}
-              <strong className="text-white">ENAA</strong>, specializing in{" "}
-              <strong className="text-white">Digital Development</strong>. With a strong foundation (Bac+2) and a deep passion for modern web technologies, I bridge the gap between robust backend logic and intuitive frontend design.
-            </p>
-
-            <p className="text-lg text-gray-300 leading-relaxed">
-              I don't just write code; I craft digital solutions that are functional, scalable, and visually compelling. Whether it's architecting a MERN stack application, building PHP/MySQL platforms, or designing a sleek UI, I am constantly learning and pushing the boundaries of what's possible.
-            </p>
-
-            <div className="pt-4">
-              <h3 className="text-xl font-bold text-blue-neon mb-4">
-                Key Strengths
-              </h3>
-              <ul className="space-y-2">
-                <li className="flex items-center text-gray-300">
-                  <span className="text-blue-neon mr-3">►</span>
-                  MERN Stack & PHP/MySQL Development
-                </li>
-                <li className="flex items-center text-gray-300">
-                  <span className="text-blue-neon mr-3">►</span>
-                  Graphic Design & UI/UX Aesthetics
-                </li>
-                <li className="flex items-center text-gray-300">
-                  <span className="text-blue-neon mr-3">►</span>
-                  Responsive & Modern Web Interfaces
-                </li>
-                <li className="flex items-center text-gray-300">
-                  <span className="text-blue-neon mr-3">►</span>
-                  E-commerce & Dashboard Architecture
-                </li>
-              </ul>
-            </div>
-          </motion.div>
-
-          {/* Right - 3D Avatar */}
-          <motion.div
-            variants={itemVariants}
-            className="h-80 glass rounded-lg p-4 flex items-center justify-center"
-          >
-            <Canvas camera={{ position: [0, 0, 3] }}>
-              <pointLight position={[10, 10, 10]} intensity={1} />
-              <AnimatedAvatar />
+          <div className="h-80 md:h-96 rounded-3xl glass gradient-border overflow-hidden relative">
+            <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 via-transparent to-cyan-500/20" />
+            <Canvas camera={{ position: [0, 0, 4.5], fov: 45 }} dpr={[1, 2]}>
+              <ambientLight intensity={0.6} />
+              <directionalLight position={[3, 3, 3]} intensity={2} />
+              <pointLight position={[-3, -2, 2]} intensity={20} color="#f472b6" />
+              <GlassCube />
             </Canvas>
-          </motion.div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 mt-4">
+            {facts.map(({ icon: Icon, title, text }) => (
+              <TiltCard key={title} className="rounded-2xl" intensity={15}>
+                <div className="glass rounded-2xl p-4 h-full">
+                  <div className="w-10 h-10 rounded-xl grid place-items-center bg-gradient-to-br from-violet-600/40 to-cyan-500/30 border border-white/10">
+                    <Icon className="w-5 h-5 text-white" strokeWidth={1.75} />
+                  </div>
+                  <div className="mt-3 font-display font-semibold text-white">{title}</div>
+                  <div className="text-xs text-slate-400">{text}</div>
+                </div>
+              </TiltCard>
+            ))}
+          </div>
         </motion.div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;

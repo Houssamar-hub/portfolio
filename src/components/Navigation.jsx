@@ -1,137 +1,119 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+import { GITHUB_URL } from "../data/projects";
+
+const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Journey", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState("#home");
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
-  const navItems = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Experience", href: "#experience" },
-    { label: "Contact", href: "#contact" },
-  ];
-
-  const navVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        staggerChildren: 0.1,
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        });
       },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: -10 },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    navItems.forEach(({ href }) => {
+      const el = document.querySelector(href);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.nav
-      className="fixed top-0 w-full z-50 glass border-b border-blue-neon/20"
-      initial={{ opacity: 0, y: -100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
-          {/* Logo */}
-          <motion.div
-            className="text-2xl font-bold gradient-text cursor-pointer"
-            whileHover={{ scale: 1.1 }}
-          >
-            HE
-          </motion.div>
+    <>
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[3px] z-[60] origin-left bg-gradient-to-r from-violet-500 via-cyan-400 to-pink-500"
+        style={{ scaleX: progress }}
+      />
+      <motion.nav
+        className="fixed top-4 inset-x-0 z-50 px-4"
+        initial={{ opacity: 0, y: -60 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <div className="max-w-6xl mx-auto glass rounded-full px-4 md:px-6 h-16 flex items-center justify-between shadow-[0_10px_40px_-15px_rgba(124,58,237,0.6)]">
+          <a href="#home" className="flex items-center gap-2 font-display font-bold text-xl">
+            <span className="w-9 h-9 rounded-xl grid place-items-center bg-gradient-to-br from-violet-600 to-cyan-500 text-white text-sm">
+              HE
+            </span>
+            <span className="hidden sm:inline text-white">
+              Houssam<span className="text-accent">.</span>
+            </span>
+          </a>
 
-          {/* Desktop Navigation */}
-          <motion.div
-            className="hidden md:flex gap-8 items-center"
-            variants={navVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {navItems.map((item, index) => (
-              <motion.a
-                key={index}
+          <div className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
                 href={item.href}
-                className="text-gray-300 hover:text-blue-neon transition-colors duration-300 text-sm font-medium"
-                variants={itemVariants}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
+                className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                  active === item.href ? "text-white" : "text-slate-400 hover:text-white"
+                }`}
               >
-                {item.label}
-              </motion.a>
+                {active === item.href && (
+                  <motion.span
+                    layoutId="navActive"
+                    className="absolute inset-0 rounded-full bg-white/10 border border-white/10"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative">{item.label}</span>
+              </a>
             ))}
-          </motion.div>
+          </div>
 
-          {/* Resume Button */}
-          <motion.a
-            href="#resume"
-            className="hidden md:block btn-primary text-sm"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex btn-primary !py-2 !px-5 text-sm"
           >
-            Resume
-          </motion.a>
+            <FaGithub className="w-4 h-4" />
+            GitHub
+          </a>
 
-          {/* Mobile Menu Button */}
-          <motion.button
-            className="md:hidden text-blue-neon"
-            onClick={() => setIsOpen(!isOpen)}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
-              />
-            </svg>
-          </motion.button>
+          <button className="md:hidden text-white p-2" onClick={() => setIsOpen((o) => !o)} aria-label="Toggle menu">
+            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
 
-        {/* Mobile Navigation */}
         <motion.div
-          className="md:hidden overflow-hidden"
-          initial={{ height: 0 }}
-          animate={{ height: isOpen ? "auto" : 0 }}
+          className="md:hidden max-w-6xl mx-auto mt-2 overflow-hidden glass rounded-3xl"
+          initial={false}
+          animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
           transition={{ duration: 0.3 }}
         >
-          <div className="px-2 pt-2 pb-3 space-y-1">
-            {navItems.map((item, index) => (
+          <div className="p-3 grid grid-cols-2 gap-2">
+            {navItems.map((item) => (
               <a
-                key={index}
+                key={item.href}
                 href={item.href}
-                className="block px-3 py-2 text-gray-300 hover:text-blue-neon transition-colors"
                 onClick={() => setIsOpen(false)}
+                className="px-4 py-3 rounded-2xl bg-white/5 text-slate-200 hover:bg-white/10"
               >
                 {item.label}
               </a>
             ))}
-            <a
-              href="#resume"
-              className="block px-3 py-2 text-blue-neon font-semibold"
-            >
-              Resume
-            </a>
           </div>
         </motion.div>
-      </div>
-    </motion.nav>
+      </motion.nav>
+    </>
   );
 };
 

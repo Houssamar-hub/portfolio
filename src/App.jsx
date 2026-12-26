@@ -15,7 +15,7 @@ import "./App.css";
 
 function App() {
   return (
-    <div className="bg-dark-bg text-white overflow-x-hidden">
+    <div className="noise text-white overflow-x-hidden">
       <AnimatedBackground />
 
       <Navigation />

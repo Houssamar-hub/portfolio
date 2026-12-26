@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -36,28 +38,28 @@ export const Contact = () => {
 
   const socialLinks = [
     {
-      icon: "🐙",
+      icon: FaGithub,
       label: "GitHub",
-      url: "https://github.com/l9iirch-hub",
+      url: "https://github.com/Houssamar-hub",
       color: "hover:text-white",
     },
     {
-      icon: "💼",
+      icon: FaLinkedin,
       label: "LinkedIn",
       url: "#",
-      color: "hover:text-blue-light",
+      color: "hover:text-accent2",
     },
     {
-      icon: "✉️",
+      icon: Mail,
       label: "Email",
       url: "mailto:houssamelarsaoui@gmail.com",
-      color: "hover:text-blue-neon",
+      color: "hover:text-accent",
     },
     {
-      icon: "📞",
+      icon: Phone,
       label: "Phone",
       url: "tel:0614351030",
-      color: "hover:text-blue-light",
+      color: "hover:text-accent2",
     },
   ];
 
@@ -83,8 +85,11 @@ export const Contact = () => {
   return (
     <section className="py-20 px-4 relative">
       <div className="max-w-4xl mx-auto">
+        <div className="text-center">
+          <span className="eyebrow">05 — Contact</span>
+        </div>
         <motion.h2
-          className="section-title"
+          className="section-title mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -112,7 +117,7 @@ export const Contact = () => {
 
             {/* Social Links */}
             <div>
-              <h3 className="text-xl font-bold text-blue-neon mb-6">
+              <h3 className="text-xl font-bold text-accent mb-6">
                 Connect With Me
               </h3>
               <div className="flex gap-6">
@@ -122,31 +127,31 @@ export const Contact = () => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`text-4xl transition-all duration-300 ${link.color}`}
-                    whileHover={{ scale: 1.2, rotate: 360 }}
+                    className={`w-12 h-12 rounded-2xl glass grid place-items-center text-slate-300 transition-colors duration-300 ${link.color}`}
+                    whileHover={{ scale: 1.1, y: -3 }}
                     whileTap={{ scale: 0.9 }}
                     title={link.label}
                   >
-                    {link.icon}
+                    <link.icon className="w-5 h-5" />
                   </motion.a>
                 ))}
               </div>
             </div>
 
             {/* Contact Details */}
-            <div className="glass rounded-lg p-6">
-              <h3 className="text-lg font-bold text-blue-neon mb-4">
+            <div className="glass rounded-2xl p-6">
+              <h3 className="text-lg font-bold text-accent mb-4">
                 Quick Info
               </h3>
 
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">📧</span>
+                  <Mail className="w-5 h-5 mt-0.5 text-accent" />
                   <div>
                     <p className="text-gray-400 text-sm">Email</p>
                     <a
                       href="mailto:houssamelarsaoui@gmail.com"
-                      className="text-blue-neon hover:text-blue-light transition"
+                      className="text-accent hover:text-accent2 transition"
                     >
                       houssamelarsaoui@gmail.com
                     </a>
@@ -154,7 +159,7 @@ export const Contact = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">📍</span>
+                  <MapPin className="w-5 h-5 mt-0.5 text-accent" />
                   <div>
                     <p className="text-gray-400 text-sm">Location</p>
                     <p className="text-white">Morocco</p>
@@ -162,7 +167,7 @@ export const Contact = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">💬</span>
+                  <MessageCircle className="w-5 h-5 mt-0.5 text-accent" />
                   <div>
                     <p className="text-gray-400 text-sm">Availability</p>
                     <p className="text-white">Open for opportunities</p>
@@ -177,7 +182,7 @@ export const Contact = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name Input */}
               <div>
-                <label className="block text-blue-neon text-sm font-semibold mb-2">
+                <label className="block text-accent text-sm font-semibold mb-2">
                   Full Name
                 </label>
                 <input
@@ -186,14 +191,14 @@ export const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full glass rounded-lg px-4 py-3 bg-dark-secondary/50 border border-blue-neon/30 text-white focus:outline-none focus:border-blue-neon focus:ring-2 focus:ring-blue-neon/20 transition"
+                  className="w-full glass rounded-2xl px-4 py-3 bg-surface/50 border border-accent/30 text-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition"
                   placeholder="Your name"
                 />
               </div>
 
               {/* Email Input */}
               <div>
-                <label className="block text-blue-neon text-sm font-semibold mb-2">
+                <label className="block text-accent text-sm font-semibold mb-2">
                   Email Address
                 </label>
                 <input
@@ -202,14 +207,14 @@ export const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full glass rounded-lg px-4 py-3 bg-dark-secondary/50 border border-blue-neon/30 text-white focus:outline-none focus:border-blue-neon focus:ring-2 focus:ring-blue-neon/20 transition"
+                  className="w-full glass rounded-2xl px-4 py-3 bg-surface/50 border border-accent/30 text-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition"
                   placeholder="your.email@example.com"
                 />
               </div>
 
               {/* Subject Input */}
               <div>
-                <label className="block text-blue-neon text-sm font-semibold mb-2">
+                <label className="block text-accent text-sm font-semibold mb-2">
                   Subject
                 </label>
                 <input
@@ -218,14 +223,14 @@ export const Contact = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full glass rounded-lg px-4 py-3 bg-dark-secondary/50 border border-blue-neon/30 text-white focus:outline-none focus:border-blue-neon focus:ring-2 focus:ring-blue-neon/20 transition"
+                  className="w-full glass rounded-2xl px-4 py-3 bg-surface/50 border border-accent/30 text-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition"
                   placeholder="Project inquiry"
                 />
               </div>
 
               {/* Message Textarea */}
               <div>
-                <label className="block text-blue-neon text-sm font-semibold mb-2">
+                <label className="block text-accent text-sm font-semibold mb-2">
                   Message
                 </label>
                 <textarea
@@ -234,7 +239,7 @@ export const Contact = () => {
                   onChange={handleChange}
                   required
                   rows="5"
-                  className="w-full glass rounded-lg px-4 py-3 bg-dark-secondary/50 border border-blue-neon/30 text-white focus:outline-none focus:border-blue-neon focus:ring-2 focus:ring-blue-neon/20 transition resize-none"
+                  className="w-full glass rounded-2xl px-4 py-3 bg-surface/50 border border-accent/30 text-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition resize-none"
                   placeholder="Your message here..."
                 />
               </div>
@@ -247,6 +252,7 @@ export const Contact = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
+                <Send className="w-4 h-4" />
                 {isSubmitting ? "Sending..." : "Send Message"}
               </motion.button>
 
@@ -258,7 +264,7 @@ export const Contact = () => {
                   exit={{ opacity: 0, y: -10 }}
                   className="bg-green-500/20 border border-green-500/50 text-green-400 px-4 py-3 rounded-lg text-center"
                 >
-                  ✓ Message sent successfully!
+                  <span className="inline-flex items-center gap-2"><CheckCircle2 className="w-4 h-4" /> Message sent successfully!</span>
                 </motion.div>
               )}
             </form>

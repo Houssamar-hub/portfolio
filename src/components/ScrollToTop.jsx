@@ -31,13 +31,13 @@ export const ScrollToTop = () => {
       {isVisible && (
         <motion.button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-40 p-3 rounded-full glass border border-blue-neon/30 text-blue-neon hover:text-white"
+          className="fixed bottom-8 right-8 z-40 p-3 rounded-full glass border border-accent/30 text-accent hover:text-white"
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0 }}
           whileHover={{
             scale: 1.2,
-            boxShadow: "0 0 20px rgba(0, 212, 255, 0.5)",
+            boxShadow: "0 0 20px rgba(167, 139, 250, 0.6)",
           }}
           whileTap={{ scale: 0.9 }}
         >
