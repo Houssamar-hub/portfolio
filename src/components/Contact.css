@@ -95,8 +95,7 @@
   letter-spacing: -0.05em;
   margin: 0.22em 0;
 }
-.contact-heading b,
-.contact-sign {
+.contact-heading b {
   background: linear-gradient(118deg, #ff681f 15%, #ffac56 60%, #ff681f);
   background-clip: text;
   color: transparent;
@@ -636,20 +635,6 @@
     transparent
   );
   box-shadow: 0 0 16px #ff681f66;
-}
-.contact-sign {
-  font: 700 30.4cqw/1.25 var(--display);
-  letter-spacing: -0.06em;
-  text-align: center;
-  background-image: radial-gradient(
-    ellipse 48% 95% at var(--glow-x, 80%) 70%,
-    #ff681f,
-    #ffb077 40%,
-    #fff8f2 95%
-  );
-}
-.contact-sign span {
-  color: var(--orange);
 }
 .contact-links,
 .contact-credit,

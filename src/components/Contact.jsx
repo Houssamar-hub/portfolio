@@ -13,6 +13,7 @@ import {
 import { GITHUB_URL } from "../data/projects";
 import { Label, Reveal } from "./Shared";
 import InquiryForm from "./InquiryForm";
+import FooterPoster from "./FooterPoster";
 import "./Contact.css";
 
 const email = "houssamelarsaoui@gmail.com";
@@ -136,9 +137,7 @@ function ContactInfo({ phase }) {
 function Closing() {
   return (
     <div className="contact-closing">
-      <div className="contact-sign" aria-hidden>
-        HOUSSAM<span>.</span>
-      </div>
+      <FooterPoster />
       <div className="contact-links">
         <span>Full-Stack Developer.</span>
         <div role="navigation" aria-label="Footer">

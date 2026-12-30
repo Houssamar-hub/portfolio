@@ -1,0 +1,72 @@
+.footer-poster {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spotlight-radius: clamp(110px, 29vw, 400px);
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  aspect-ratio: 2.65;
+  overflow: clip;
+  isolation: isolate;
+  container-type: inline-size;
+  background: #0d0704;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.poster-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #251108, #0d0704 70%);
+}
+
+.poster-layer span {
+  font: 700 30cqw/1.2 var(--display);
+  letter-spacing: -0.06em;
+  padding-right: 0.06em;
+  color: #692100;
+}
+
+.poster-layer img {
+  position: absolute;
+  width: 39%;
+  left: 29%;
+  top: 4%;
+  filter: brightness(0.45) drop-shadow(0 1.4cqw 1.2cqw #000c);
+}
+
+.poster-lit {
+  --beam: radial-gradient(circle var(--spotlight-radius) at var(--mouse-x) var(--mouse-y),
+    #000 0%, #000e 20%, #0008 46%, #0002 75%, transparent 100%);
+  -webkit-mask-image: var(--beam);
+  mask-image: var(--beam);
+  background: radial-gradient(ellipse at center, #562408, #210e04 80%);
+  opacity: 0.42;
+  transition: opacity 550ms ease;
+}
+
+.footer-poster[data-active="true"] .poster-lit {
+  opacity: 1;
+  transition-duration: 180ms;
+}
+
+.poster-lit span {
+  background: linear-gradient(160deg, #ffd0a3, #ff953d 35%, #ff681f 70%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1.4cqw #ff681f66);
+}
+
+.poster-lit img {
+  filter: brightness(1.15) contrast(1.08) drop-shadow(0 1.4cqw 1.2cqw #000c)
+    drop-shadow(0 0 0.35cqw #ffd0a355);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-poster .poster-lit {
+    transition: none;
+  }
+}
