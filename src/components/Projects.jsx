@@ -8,13 +8,13 @@ import { palette, ProjectArt, ProjectGallery, Stack } from "./ProjectMedia";
 import "./Projects.css";
 
 const filters={
-  'All Projects':[], 'Full Stack':['Full-Stack','E-commerce'], SaaS:['SaaS / ERP'],
-  'Mobile Apps':['Mobile'], Frontend:['Frontend','E-commerce'], 'Backend & APIs':['Backend'],
+  'All Projects':null, 'Full Stack':'Full-Stack', SaaS:'SaaS / ERP',
+  'Mobile Apps':'Mobile', Frontend:'Frontend', 'Backend & APIs':'Backend',
 };
 
 function matches(project,filter,query){
   const category=project.category==='E-commerce' ? (project.technologies.includes('Express')?'Full-Stack':'Frontend') : project.category;
-  return (filter==='All Projects'||filters[filter].includes(category))&&[project.title,project.description,...project.technologies].join(' ').toLowerCase().includes(query.trim().toLowerCase());
+  return (!filters[filter]||filters[filter]===category)&&[project.title,project.description,...project.technologies].join(' ').toLowerCase().includes(query.trim().toLowerCase());
 }
 
 function ProjectLinks({project,open}){
@@ -28,7 +28,10 @@ function ProjectLinks({project,open}){
 function ProjectDialog({project,close,step,total,index}){
   const dialog=useRef(null);
   useEffect(()=>{const element=dialog.current;element.showModal();return ()=>element.close()},[]);
-  useEffect(()=>{dialog.current.scrollTop=0},[project]);
+  useEffect(()=>{
+    dialog.current.scrollTop=0;
+    if(!dialog.current.contains(document.activeElement))dialog.current.querySelector('button').focus();
+  },[project]);
   return <dialog ref={dialog} className="show-dialog" aria-labelledby="show-title" onCancel={close} style={palette(project)}>
     <div className="show-toolbar"><span>Project {index+1} / {total}</span><div className="show-controls">
       {total>1&&<><button aria-label="Previous project" onClick={()=>step(-1)}><ChevronLeft/></button><button aria-label="Next project" onClick={()=>step(1)}><ChevronRight/></button></>}
@@ -71,7 +74,8 @@ function ProjectRail({items,index,select,playing,reduced}){
     const strip=rail.current;
     const card=strip.children[index];
     const left=card.offsetLeft-(strip.clientWidth-card.offsetWidth)/2;
-    strip.scrollTo({left,behavior:reduced?'instant':'smooth'});
+    const jump=Math.abs(strip.scrollLeft-Math.max(0,left))>strip.clientWidth;
+    strip.scrollTo({left,behavior:reduced||jump?'instant':'smooth'});
     timer.current=progress.current.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:7000,fill:'both'});
     timer.current.onfinish=()=>select((index+1)%items.length);
     return ()=>timer.current.cancel();
@@ -117,6 +121,7 @@ export default function Projects(){
   return <section id="projects" ref={section} aria-label="Projects" aria-roledescription="carousel" tabIndex={0} onKeyDown={navigate}
     onPointerEnter={event=>{if(event.pointerType==='mouse')setInteracting(true)}} onPointerLeave={()=>setInteracting(false)}
     onFocus={event=>{if(event.target.matches(':focus-visible'))setInteracting(true)}} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setInteracting(false)}}>
+    {!project&&<div className="show-stage show-empty" role="status"><p>No matching projects. <button onClick={()=>{setFilter('All Projects');setQuery('')}}>Reset filters</button></p></div>}
     {project&&<div className="show-stage" onTouchStart={event=>{touch.current=event.touches[0];setInteracting(true)}} onTouchEnd={event=>{swipe(event);setInteracting(false)}} onTouchCancel={()=>setInteracting(false)}>
       <Spotlight project={project} reduced={reduced} open={()=>setDetails(true)}/>
       {total>1&&<div className="show-player show-controls">
@@ -131,7 +136,7 @@ export default function Projects(){
         {total>1&&<div className="show-controls"><button aria-label="Previous project" onClick={()=>step(-1)}><ChevronLeft/></button><button aria-label="Next project" onClick={()=>step(1)}><ChevronRight/></button></div>}
       </div>
       <div className="show-filters">{Object.keys(filters).map(name=><button key={name} aria-pressed={filter===name} onClick={()=>{setFilter(name);select(0)}}>{name}</button>)}</div>
-      {project?<ProjectRail items={items} index={index} select={select} playing={playing} reduced={reduced}/>:<p role="status">No matching projects. <button onClick={()=>{setFilter('All Projects');setQuery('')}}>Reset filters</button></p>}
+      {project&&<ProjectRail items={items} index={index} select={select} playing={playing} reduced={reduced}/>}
     </div>
     {details&&<ProjectDialog project={project} total={total} index={index} step={step} close={()=>setDetails(false)}/>}
   </section>
