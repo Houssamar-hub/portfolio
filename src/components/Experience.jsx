@@ -16,7 +16,7 @@ export const experience = [
       "Currently pursuing advanced studies in software engineering and modern web architectures.",
   },
   {
-    title: "Digital Development (TS)",
+    title: "Digital Development (TSDI)",
     company: "École Bill Gates",
     skills: ["Full-stack web", "Databases"],
     date: "2023 - 2025",
