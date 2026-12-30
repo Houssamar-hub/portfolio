@@ -1,300 +1,138 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ArrowLeft, ArrowRight, X, Search } from "lucide-react";
-import { portfolio, categories } from "../data/projects";
-import { Label, Reveal } from "./Shared";
-import TiltCard from "./TiltCard";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Info, Pause, Play, Search, X } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+import { portfolio } from "../data/projects";
+import { features } from "../data/projectFeatures";
+import { palette, ProjectArt, ProjectGallery, Stack } from "./ProjectMedia";
+import "./Projects.css";
 
-const features = {
-  NEXORA: ["Offline sales", "Inventory & stock alerts", "Business insights"],
-  "IMARA 360": [
-    "Project planning",
-    "Budgets & site documents",
-    "Live collaboration",
-  ],
-  ReserverDark: [
-    "Listings & bookings",
-    "Real-time chat",
-    "Multilingual AI assistant",
-  ],
-  "OliveMill Manager": [
-    "Arabic RTL interface",
-    "Intake & production",
-    "Invoicing & statistics",
-  ],
-  Kenzna: ["Product catalog & cart", "Orders & invoices", "Admin dashboard"],
-  WarehouseOS: ["Inventory tracking", "Stock movements", "Order management"],
-  "Car Rental Platform": [
-    "Interactive maps",
-    "Booking calendar",
-    "Google OAuth",
-  ],
-  "Noura Couture": ["Live updates", "Cloudinary media", "Online shopping"],
-  "Café Manager": [
-    "Drag-and-drop orders",
-    "Calendar & analytics",
-    "Claude assistant",
-  ],
-  "CrowdFund Manager": [
-    "Campaigns & contributions",
-    "Roles",
-    "Dashboard charts",
-  ],
-  "Location Sharck": ["Media uploads", "Statistics dashboards"],
-  "Smart Invoice": ["Invoice tracking", "Authentication & validation"],
-  "ARSAM Manager": ["Business dashboard", "Secure authentication"],
-  "Library Management": ["Book & member records", "Loans", "Validated forms"],
-  "SmartAgri Twin AI": ["Digital twin", "Gemini farm analysis"],
-  TruckTracker: ["Delivery tracking", "Tab & stack navigation"],
-  LogiView: ["Logistics viewer", "Mobile & web support"],
-  "Rental Dashboard": ["Booking calendar", "Charts", "Global state"],
-  "Easy Shop": ["Online storefront"],
-  "Auction Game": ["Interactive auctions", "Confetti effects"],
-  AniVerse: ["Anime discovery", "Mock REST API"],
-  FilmVault: ["Film browsing", "Saved favorites"],
-  "Game API": ["Game discovery", "Public API integration"],
-  "Healthcare Pre-Admission": ["Patient workflows", "Interactive dashboards"],
-  "SubLedger API": [
-    "Subscription ledger",
-    "Authentication",
-    "Validation & tests",
-  ],
-  "Expense Tracker API": ["Expense tracking", "Transaction validation"],
-  "Mini Digital Wallet": ["Balance management", "Transfers"],
+const filters={
+  'All Projects':[], 'Full Stack':['Full-Stack','E-commerce'], SaaS:['SaaS / ERP'],
+  'Mobile Apps':['Mobile'], Frontend:['Frontend','E-commerce'], 'Backend & APIs':['Backend'],
 };
 
-const studios = {
-  ReserverDark: "#ce9066",
-  "OliveMill Manager": "#97a055",
-  Kenzna: "#e59d5a",
-  WarehouseOS: "#7496c2",
-  "Car Rental Platform": "#849daa",
-  "Noura Couture": "#c4ad92",
-  "Healthcare Pre-Admission": "#96c5cd",
-  "Expense Tracker API": "#a5b4d0",
-};
-function Preview({ project }) {
-  const { image, title, cover, icon: Icon, category } = project;
-  if (image)
-    return (
-      <div
-        className={studios[title] ? "preview studio" : "preview"}
-        style={{ "--studio": studios[title] }}
-      >
-        <img src={image} loading="lazy" alt={`${title} project artwork`} />
-      </div>
-    );
-  return (
-    <div
-      className="preview concept"
-      style={{ "--from": cover.from, "--to": cover.to }}
-      aria-hidden
-    >
-      <div className={category === "Mobile" ? "device phone" : "device"}>
-        <Icon />
-        <strong>{title}</strong>
-        <div>
-          {cover.icons.map((Symbol) => (
-            <Symbol key={Symbol.displayName} />
-          ))}
-        </div>
-      </div>
-      <small>Concept cover</small>
-    </div>
-  );
-}
-function Tags({ project }) {
-  return (
-    <ul className="tags">
-      {project.technologies.map((tech) => (
-        <li key={tech}>{tech}</li>
-      ))}
-    </ul>
-  );
-}
-function Links({ project }) {
-  return (
-    <div className="actions project-links">
-      <a href={project.githubLink} target="_blank" rel="noreferrer">
-        GitHub ↗
-      </a>
-      {project.liveLink && (
-        <a href={project.liveLink} target="_blank" rel="noreferrer">
-          Live demo ↗
-        </a>
-      )}
-    </div>
-  );
+function matches(project,filter,query){
+  const category=project.category==='E-commerce' ? (project.technologies.includes('Express')?'Full-Stack':'Frontend') : project.category;
+  return (filter==='All Projects'||filters[filter].includes(category))&&[project.title,project.description,...project.technologies].join(' ').toLowerCase().includes(query.trim().toLowerCase());
 }
 
-function ProjectModal({ items, selected, onChange, onClose }) {
-  const dialog = useRef(null);
-  const project = items[selected];
-  useEffect(() => {
-    const element = dialog.current;
-    element.showModal();
-    return () => element.close();
-  }, []);
-  function step(direction) {
-    dialog.current.scrollTop = 0;
-    onChange((selected + direction + items.length) % items.length);
-  }
-  return (
-    <dialog
-      ref={dialog}
-      aria-labelledby="project-title"
-      onCancel={onClose}
-      onClick={(event) => {
-        if (event.target === dialog.currentTarget) onClose();
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "ArrowRight") step(1);
-        if (event.key === "ArrowLeft") step(-1);
-      }}
-    >
-      <div className="dialog-inner">
-        <button className="close" aria-label="Close project" onClick={onClose}>
-          <X />
-        </button>
-        <div key={project.title} className="detail">
-          <Preview project={project} />
-          <div className="detail-body">
-            <Label>{project.category}</Label>
-            <h2 id="project-title" aria-live="polite">
-              {project.title}
-            </h2>
-            <p>{project.description}</p>
-            <ul className="features">
-              {(
-                project.highlights?.map((item) => item.text) ??
-                features[project.title]
-              ).map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-            <Tags project={project} />
-            <Links project={project} />
-          </div>
-        </div>
-        {items.length > 1 && (
-          <div className="pager">
-            <button onClick={() => step(-1)}>
-              <ArrowLeft /> Previous
-            </button>
-            {selected + 1} / {items.length}
-            <button onClick={() => step(1)}>
-              Next <ArrowRight />
-            </button>
-          </div>
-        )}
-      </div>
-    </dialog>
-  );
+function ProjectLinks({project,open}){
+  return <div className="show-actions">
+    {project.liveLink&&<a className="show-live" href={project.liveLink} target="_blank" rel="noreferrer"><ArrowUpRight/> Live Demo</a>}
+    {project.githubLink&&<a href={project.githubLink} target="_blank" rel="noreferrer"><FaGithub/> GitHub</a>}
+    {open&&<button onClick={open}><Info/> View Details</button>}
+  </div>
 }
 
-export default function Projects() {
-  const [category, setCategory] = useState("All");
-  const [query, setQuery] = useState("");
-  const [expanded, setExpanded] = useState(false);
-  const [selected, setSelected] = useState(null);
-  const reduced = useReducedMotion();
-  const results = portfolio.filter(
-    (project) =>
-      (category === "All" || category === project.category) &&
-      [project.title, project.description, ...project.technologies]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
-  );
-  const browsing = expanded || category !== "All" || !!query.trim();
-  const visible = browsing ? results : results.slice(0, 8);
-  function reset() {
-    setExpanded(false);
-    setQuery("");
-    setCategory("All");
+function ProjectDialog({project,close,step,total,index}){
+  const dialog=useRef(null);
+  useEffect(()=>{const element=dialog.current;element.showModal();return ()=>element.close()},[]);
+  useEffect(()=>{dialog.current.scrollTop=0},[project]);
+  return <dialog ref={dialog} className="show-dialog" aria-labelledby="show-title" onCancel={close} style={palette(project)}>
+    <div className="show-toolbar"><span>Project {index+1} / {total}</span><div className="show-controls">
+      {total>1&&<><button aria-label="Previous project" onClick={()=>step(-1)}><ChevronLeft/></button><button aria-label="Next project" onClick={()=>step(1)}><ChevronRight/></button></>}
+      <button aria-label="Close details" onClick={close}><X/></button></div></div>
+    <div className="show-detail" key={project.title}><ProjectGallery project={project}/><div>
+      <div className="show-label">{project.category}</div><h2 id="show-title" aria-live="polite">{project.title}</h2><p>{project.description}</p>
+      <h3>Main features</h3><ul>{(project.highlights?.map(item=>item.text)??features[project.title]).map(feature=><li key={feature}>{feature}</li>)}</ul>
+      <h3>Technology stack</h3><Stack project={project}/><ProjectLinks project={project}/>
+    </div></div>
+  </dialog>
+}
+
+function Spotlight({project,open,reduced}){
+  const reveal={hidden:{opacity:0,y:reduced?0:10},visible:{opacity:1,y:0}};
+  return <>
+    <AnimatePresence initial={false}>
+      <motion.div className="show-scene" key={project.title} style={palette(project)} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:.65}}>
+        <div className="show-visual"><ProjectArt project={project}/></div>
+      </motion.div>
+    </AnimatePresence>
+    <div className="show-copy">
+      <div className="show-label"><span aria-hidden>✦</span> Featured Project</div>
+      <motion.div key={project.title} initial={reduced?false:'hidden'} animate="visible" variants={{visible:{transition:{staggerChildren:.06}}}}>
+        <motion.h2 variants={reveal}>{project.title}</motion.h2>
+        <motion.div variants={reveal} className="show-category">{project.category}</motion.div>
+        <motion.p variants={reveal}>{project.tagline||project.description}</motion.p>
+        <motion.div variants={reveal}><Stack project={project}/></motion.div>
+      </motion.div>
+      <ProjectLinks project={project} open={open}/>
+    </div>
+  </>
+}
+
+function ProjectRail({items,index,select,playing,reduced}){
+  const rail=useRef(null);
+  const progress=useRef(null);
+  const timer=useRef(null);
+  const current=items[index];
+  useEffect(()=>{
+    const strip=rail.current;
+    const card=strip.children[index];
+    const left=card.offsetLeft-(strip.clientWidth-card.offsetWidth)/2;
+    strip.scrollTo({left,behavior:reduced?'instant':'smooth'});
+    timer.current=progress.current.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:7000,fill:'both'});
+    timer.current.onfinish=()=>select((index+1)%items.length);
+    return ()=>timer.current.cancel();
+  },[current,index,items.length,reduced,select]);
+  useEffect(()=>{if(playing)timer.current.play();else timer.current.pause()},[playing,current,index,items.length,reduced]);
+  return <div className="show-rail" ref={rail}>{items.map((item,position)=>
+    <button className="show-card" key={item.title} aria-pressed={index===position} onClick={()=>select(position)}>
+      <span className="show-thumb"><ProjectArt project={item} thumbnail/>{position===index&&<span ref={progress} className="show-progress"/>}</span>
+      <span className="show-caption">{item.title}</span><span className="show-meta">{item.category}<Stack project={item} compact/></span>
+    </button>)}</div>
+}
+
+export default function Projects(){
+  const reduced=useReducedMotion();
+  const section=useRef(null);
+  const touch=useRef(null);
+  const visible=useInView(section,{amount:.15});
+  const [filter,setFilter]=useState('All Projects');
+  const [query,setQuery]=useState('');
+  const [index,select]=useState(0);
+  const [details,setDetails]=useState(false);
+  const [paused,setPaused]=useState(!!reduced);
+  const [interacting,setInteracting]=useState(false);
+  const items=portfolio.filter(project=>matches(project,filter,query));
+  const project=items[index];
+  const total=items.length;
+  const playing=visible&&!paused&&!interacting&&!details&&total>1;
+  function step(direction){if(total)select(previous=>(previous+direction+total)%total)}
+  function navigate(event){
+    if(event.target.tagName==='INPUT'||!total)return;
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();step(event.key==='ArrowLeft'?-1:1);
+    }
   }
-  return (
-    <section className="wrap" id="projects">
-      <div className="work-heading">
-        <div>
-          <Label>Projects I’ve Built</Label>
-          <h2>
-            Selected Work<b>.</b>
-          </h2>
-        </div>
-        <label className="search">
-          <Search size={18} />
-          <input
-            type="search"
-            aria-label="Search projects"
-            placeholder="Search projects"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </label>
+  function swipe(event){
+    if(!touch.current)return;
+    const end=event.changedTouches[0];
+    const distance=touch.current.clientX-end.clientX;
+    if(Math.abs(distance)>45&&Math.abs(distance)>Math.abs(touch.current.clientY-end.clientY))step(distance>0?1:-1);
+    touch.current=null;
+  }
+  const firstDot=Math.max(0,Math.min(index-2,total-5));
+  return <section id="projects" ref={section} aria-label="Projects" aria-roledescription="carousel" tabIndex={0} onKeyDown={navigate}
+    onPointerEnter={event=>{if(event.pointerType==='mouse')setInteracting(true)}} onPointerLeave={()=>setInteracting(false)}
+    onFocus={event=>{if(event.target.matches(':focus-visible'))setInteracting(true)}} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setInteracting(false)}}>
+    {project&&<div className="show-stage" onTouchStart={event=>{touch.current=event.touches[0];setInteracting(true)}} onTouchEnd={event=>{swipe(event);setInteracting(false)}} onTouchCancel={()=>setInteracting(false)}>
+      <Spotlight project={project} reduced={reduced} open={()=>setDetails(true)}/>
+      {total>1&&<div className="show-player show-controls">
+        <button aria-label={paused?'Play slideshow':'Pause slideshow'} onClick={()=>{setPaused(!paused);setInteracting(false)}}>{paused?<Play/>:<Pause/>}</button>
+        <div className="show-dots">{items.slice(firstDot,firstDot+5).map((item,offset)=><button key={item.title} aria-label={`Show ${item.title}`} aria-current={item===project} onClick={()=>select(firstDot+offset)}/>)}</div>
+        <span>{String(index+1).padStart(2,'0')} / {total}</span>
+      </div>}
+    </div>}
+    <div className="show-browse">
+      <div className="show-heading"><h3>Explore My Projects<b>.</b></h3>
+        <label><Search/><input type="search" placeholder="Search projects" aria-label="Search projects" value={query} onChange={event=>{setQuery(event.target.value);select(0)}}/></label>
+        {total>1&&<div className="show-controls"><button aria-label="Previous project" onClick={()=>step(-1)}><ChevronLeft/></button><button aria-label="Next project" onClick={()=>step(1)}><ChevronRight/></button></div>}
       </div>
-      <div className="filters">
-        {categories.map((name) => (
-          <button
-            key={name}
-            aria-pressed={category === name}
-            onClick={() => setCategory(name)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-      <span className="sr-only" role="status">
-        {visible.length} projects shown
-      </span>
-      <div className="gallery">
-        {visible.map((project, index) => (
-          <Reveal key={project.title} delay={(index % 2) * 0.08}>
-            <motion.article layout={!reduced ? "position" : false}>
-              <button
-                className="project"
-                onClick={() => setSelected(index)}
-                aria-label={`View ${project.title}`}
-              >
-                <TiltCard intensity={reduced ? 0 : 3} className="rounded-2xl">
-                  <Preview project={project} />
-                </TiltCard>
-                <span className="project-title">
-                  {project.title}
-                  <ArrowUpRight aria-hidden />
-                </span>
-              </button>
-              <p>{project.tagline || project.description.split(/ — |: /)[0]}</p>
-              <Tags project={project} />
-              <Links project={project} />
-            </motion.article>
-          </Reveal>
-        ))}
-      </div>
-      {!visible.length && (
-        <p>No matching projects. Try another title or technology.</p>
-      )}
-      <button
-        className="all"
-        onClick={() => {
-          if (browsing) {
-            reset();
-            document.getElementById("projects").scrollIntoView();
-          } else setExpanded(true);
-        }}
-      >
-        {browsing
-          ? "← Back to selected work"
-          : `View All ${portfolio.length} Projects ↘`}
-      </button>
-      {selected !== null && (
-        <ProjectModal
-          items={results}
-          selected={selected}
-          onChange={setSelected}
-          onClose={() => setSelected(null)}
-        />
-      )}
-    </section>
-  );
+      <div className="show-filters">{Object.keys(filters).map(name=><button key={name} aria-pressed={filter===name} onClick={()=>{setFilter(name);select(0)}}>{name}</button>)}</div>
+      {project?<ProjectRail items={items} index={index} select={select} playing={playing} reduced={reduced}/>:<p role="status">No matching projects. <button onClick={()=>{setFilter('All Projects');setQuery('')}}>Reset filters</button></p>}
+    </div>
+    {details&&<ProjectDialog project={project} total={total} index={index} step={step} close={()=>setDetails(false)}/>}
+  </section>
 }

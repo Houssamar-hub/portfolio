@@ -7,11 +7,28 @@ import mongo from "../assets/orbit/mongodb.svg";
 import javascript from "../assets/orbit/javascript.svg";
 import tailwind from "../assets/orbit/tailwindcss.svg";
 import git from "../assets/orbit/git.svg";
-import redux from "../assets/orbit/redux.svg";
+import next from "../assets/orbit/nextjs.svg";
+import python from "../assets/orbit/python.svg";
+import mysql from "../assets/orbit/mysql.svg";
+import php from "../assets/orbit/php.svg";
 import photoshop from "../assets/orbit/photoshop.svg";
 import "./SkillsOrbit.css";
 
-const icons = [react, typescript, node, flutter, mongo, javascript, tailwind, git, redux, photoshop];
+const technologies = [
+  ["JavaScript", javascript],
+  ["TypeScript", typescript],
+  ["React.js", react],
+  ["Next.js", next],
+  ["Node.js", node],
+  ["Python", python],
+  ["MongoDB", mongo],
+  ["MySQL", mysql],
+  ["PHP", php],
+  ["Flutter", flutter],
+  ["Tailwind CSS", tailwind],
+  ["Git", git],
+  ["Adobe Photoshop", photoshop],
+];
 
 export default function SkillsOrbit() {
   return (
@@ -24,14 +41,16 @@ export default function SkillsOrbit() {
         height="1448"
         fetchpriority="high"
       />
-      {icons.map((icon, index) => (
+      {technologies.map(([name, logo], index) => (
         <span
-          key={icon}
+          key={name}
           className="orbit-tile"
-          aria-hidden="true"
-          style={{ "--offset": `${index / icons.length}turn` }}
+          data-name={name}
+          style={{ "--offset": `${index / technologies.length}turn` }}
         >
-          <img src={icon} alt="" />
+          <span className="orbit-glass">
+            <img src={logo} alt={name} draggable="false" />
+          </span>
         </span>
       ))}
     </div>
