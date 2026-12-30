@@ -60,23 +60,18 @@
 h2,
 h3,
 .brand,
-.project-title,
-.all,
 strong,
 .signature {
   font: 500 clamp(40px, 4.7vw, 90px)/1.1 var(--display);
   letter-spacing: -0.045em;
 }
-h3,
-.project-title,
-.all {
+h3 {
   font-size: clamp(28px, 3vw, 58px);
 }
 b,
 .label span,
 summary small,
-.entry small,
-.features li::marker {
+.entry small {
   color: var(--light);
   font-weight: inherit;
 }
@@ -99,12 +94,7 @@ header,
 aside div,
 aside a,
 summary,
-.project-title,
-.pager,
-.pager button,
-.credits,
-.work-heading,
-.search {
+.credits {
   display: flex;
   align-items: center;
 }
@@ -161,8 +151,7 @@ details[open] summary {
   background: var(--light);
   color: #160a05;
 }
-.cta:hover svg,
-.project:hover .project-title svg {
+.cta:hover svg {
   transform: rotate(45deg);
 }
 header {
@@ -422,169 +411,28 @@ aside strong {
 .ribbon:hover .track {
   animation-play-state: paused;
 }
-.work-heading,
-.project-title,
-.pager,
 .credits {
   justify-content: space-between;
 }
-.work-heading {
-  align-items: end;
-}
-.work-heading h2,
 footer h2 {
   margin-top: 0.28em;
 }
-.search {
-  border-bottom: 1px solid var(--line);
-  gap: 10px;
-  padding: 0.7rem 0;
-  width: 21em;
-}
-.search input,
 form input,
 textarea {
   background: none;
   min-width: 0;
   width: 100%;
 }
-.filters,
-.tags,
-.features {
+.tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45em;
 }
-.filters {
-  margin: 2.4em 0 3em;
-}
-.filters button,
 .tags li {
   border: 1px solid var(--line);
   border-radius: 50px;
-  padding: 0.52em 1.2em;
-  font-size: 0.9em;
-}
-.filters [aria-pressed="true"] {
-  background: var(--paper);
-  color: #160a05;
-}
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4vw;
-}
-.gallery > div:nth-child(even) {
-  position: relative;
-  top: 7vw;
-}
-.gallery:not(:empty) {
-  margin-bottom: 9vw;
-}
-.project {
-  width: 100%;
-  text-align: left;
-  display: block;
-}
-.project-title {
-  margin-top: 0.4em;
-}
-.project-title svg {
-  color: var(--orange);
-  width: 1em;
-  height: 1em;
-  stroke-width: 1.25;
-}
-.preview {
-  position: relative;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  aspect-ratio: 1.5;
-  border-radius: 1rem;
-  overflow: hidden;
-  background: #211510;
-}
-.preview img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.75s cubic-bezier(0.2, 0.75, 0.3, 1);
-}
-.project:hover img {
-  transform: scale(1.045);
-}
-.concept {
-  background:
-    radial-gradient(ellipse at 75% 0%, #fff8, transparent 55%),
-    linear-gradient(145deg, var(--to), var(--from));
-  container-type: inline-size;
-}
-.concept small {
-  position: absolute;
-  bottom: 5%;
-  right: 5%;
-  font-size: 2.3cqw;
-  color: white;
-}
-.device {
-  width: 72%;
-  aspect-ratio: 1.7;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 3cqw;
-  background: radial-gradient(ellipse at top, var(--from), #0e0c12);
-  border: 0.85cqw solid #141217;
-  outline: 1px solid #fff9;
-  border-radius: 2cqw;
-  box-shadow: 1cqw 3cqw 5cqw #0007;
-  transform: perspective(90cqw) rotateY(-10deg) rotateZ(-5deg);
-  transition: transform 0.6s;
-  color: white;
-}
-.phone {
-  width: 30%;
-  aspect-ratio: 0.52;
-  border-radius: 4cqw;
-}
-.project:hover .device {
-  transform: rotate(-2deg);
-}
-.device > svg {
-  width: 9cqw;
-  height: 9cqw;
-  color: var(--to);
-}
-.device strong {
-  font-size: 5cqw;
-}
-.device div {
-  display: flex;
-  gap: 3cqw;
-}
-.device div svg {
-  width: 3cqw;
-  height: 3cqw;
-}
-.tags li {
   padding: 0.26em 0.82em;
   font-size: 0.81rem;
-}
-.project-links {
-  margin-top: 1em;
-  font-size: 0.9rem;
-}
-.project-links a:hover {
-  transform: translateY(-2px);
-}
-.all {
-  padding-block: 1em;
-  border-block: 1px solid var(--line);
-  width: 100%;
-  text-align: left;
-  font-size: clamp(24px, 2.2vw, 42px);
 }
 html:has(dialog[open]) {
   overflow: hidden;
@@ -601,43 +449,6 @@ dialog {
 dialog::backdrop {
   background: #060301dc;
   backdrop-filter: blur(8px);
-}
-.detail {
-  animation: enter 0.35s both;
-}
-.close {
-  position: sticky;
-  top: 14px;
-  float: right;
-  margin: 0 14px -44px 0;
-  z-index: 3;
-  background: #110906;
-  color: white;
-  border-radius: 50%;
-  padding: 10px;
-}
-.detail-body,
-.pager {
-  padding: clamp(18px, 3vw, 36px);
-}
-.detail h2 {
-  font-size: 3em;
-  margin-top: 0.22em;
-}
-.features {
-  margin: 1.4em 0;
-  gap: 1.5em;
-  row-gap: 0.3em;
-  list-style: disc inside;
-}
-.pager {
-  border-top: 1px solid var(--line);
-}
-.pager button {
-  gap: 6px;
-}
-.pager svg {
-  width: 18px;
 }
 #services > .label {
   margin-bottom: 2rem;
@@ -778,25 +589,6 @@ aside .label {
   border: none;
   backdrop-filter: none;
 }
-.preview.studio {
-  background:
-    linear-gradient(125deg, #fff6, transparent 50%),
-    linear-gradient(25deg, #0006, transparent), var(--studio);
-  container-type: inline-size;
-}
-.studio img {
-  width: 80%;
-  height: auto;
-  border: 1cqw solid #151311;
-  outline: 1px solid #fff9;
-  border-radius: 1.8cqw;
-  box-shadow: 1cqw 3cqw 5cqw #0006;
-  transform: perspective(100cqw) rotateY(-7deg) rotateZ(-3deg);
-}
-.detail .studio img {
-  width: 96%;
-  transform: none;
-}
 @media (min-width: 761px) {
   .scene {
     height: clamp(max(650px, 55vw), 90svh, max(690px, 62vw));
@@ -926,31 +718,10 @@ aside .label {
   .logos {
     margin-top: 42px;
   }
-  .split,
-  .gallery {
+  .split {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .gallery {
-    gap: 50px;
-  }
-  .gallery > div:nth-child(even) {
-    top: 0;
-  }
-  .work-heading {
-    display: block;
-  }
-  .search {
-    width: 100%;
-    margin-top: 20px;
-  }
-  .filters {
-    margin: 18px 0 28px;
-  }
-  .filters button {
-    padding: 9px 12px;
-  }
-  .project-links a,
   .actions a:not(.cta) {
     min-height: 40px;
   }
@@ -978,14 +749,8 @@ aside .label {
   .credits {
     font-size: 0.78rem;
   }
-  .pager {
-    font-size: 0.85em;
-  }
   form {
     grid-template-columns: 1fr;
-  }
-  .detail h2 {
-    font-size: 2.35em;
   }
 }
 @media (prefers-reduced-motion: reduce) {
