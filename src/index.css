@@ -60,8 +60,7 @@
 h2,
 h3,
 .brand,
-strong,
-.signature {
+strong {
   font: 500 clamp(40px, 4.7vw, 90px)/1.1 var(--display);
   letter-spacing: -0.045em;
 }
@@ -70,8 +69,7 @@ h3 {
 }
 b,
 .label span,
-summary small,
-.entry small {
+summary small {
   color: var(--light);
   font-weight: inherit;
 }
@@ -93,8 +91,7 @@ header,
 .hero-info,
 aside div,
 aside a,
-summary,
-.credits {
+summary {
   display: flex;
   align-items: center;
 }
@@ -411,29 +408,6 @@ aside strong {
 .ribbon:hover .track {
   animation-play-state: paused;
 }
-.credits {
-  justify-content: space-between;
-}
-footer h2 {
-  margin-top: 0.28em;
-}
-form input,
-textarea {
-  background: none;
-  min-width: 0;
-  width: 100%;
-}
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45em;
-}
-.tags li {
-  border: 1px solid var(--line);
-  border-radius: 50px;
-  padding: 0.26em 0.82em;
-  font-size: 0.81rem;
-}
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -449,137 +423,6 @@ dialog {
 dialog::backdrop {
   background: #060301dc;
   backdrop-filter: blur(8px);
-}
-#services > .label {
-  margin-bottom: 2rem;
-}
-details {
-  border-top: 1px solid var(--line);
-}
-summary {
-  cursor: pointer;
-  gap: 5vw;
-  padding: 2em 0;
-  list-style: none;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary h3 {
-  flex: 1;
-}
-summary svg {
-  width: 2em;
-  height: 2em;
-}
-details[open] svg {
-  transform: rotate(45deg);
-}
-details p {
-  margin: 0 0 2em calc(5vw + 1.3em);
-  animation: enter 0.35s;
-}
-.journey {
-  margin-top: 10vw;
-}
-.entry {
-  border-left: 1px solid var(--line);
-  position: relative;
-  padding: 0 0 2em 2em;
-}
-.entry:before {
-  content: "";
-  position: absolute;
-  left: -5px;
-  top: 0.5em;
-  border-radius: 50%;
-  background: var(--orange);
-  width: 9px;
-  height: 9px;
-  animation: pulse 3s infinite alternate;
-}
-.entry h3 {
-  margin-top: 0.25em;
-}
-.entry:last-child {
-  padding-bottom: 0;
-}
-@keyframes pulse {
-  to {
-    box-shadow: 0 0 16px var(--orange);
-  }
-}
-footer {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse 75% 45% at 55% 105%,
-      #fe671f,
-      #7b2908 48%,
-      transparent
-    ),
-    #160a05;
-  padding-top: 7vw;
-}
-footer:before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-footer h2 {
-  font-size: clamp(54px, 7.5vw, 145px);
-}
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-block: 5vw;
-  gap: 3rem;
-}
-.contact-grid button:not(.cta) {
-  padding: 10px;
-}
-.contact-grid .actions {
-  margin-top: 1em;
-}
-.contact-grid a:hover svg {
-  transform: rotate(-15deg) scale(1.2);
-}
-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5em;
-}
-form label {
-  color: var(--muted);
-  min-width: 0;
-}
-form label:nth-child(n + 3) {
-  grid-column: 1/-1;
-}
-form input,
-textarea {
-  display: block;
-  color: white;
-  border-bottom: 1px solid var(--line);
-  padding: 0.5em 0;
-}
-form input:focus,
-textarea:focus {
-  border-color: var(--orange);
-}
-.credits {
-  border-top: 1px solid var(--line);
-  padding-block: 2em;
-  font-size: 0.9em;
-}
-.signature {
-  font-size: min(24vw, 440px);
-  text-align: center;
-  line-height: 1.15;
-  margin-bottom: -0.13em;
-  color: #fff8f2ed;
 }
 .scene::after {
   mask-image: linear-gradient(black 40%, transparent 90%);
@@ -606,9 +449,6 @@ aside .label {
   }
   .name {
     top: 26%;
-  }
-  .contact-grid {
-    grid-template-columns: 1fr;
   }
   .split {
     grid-template-columns: 31% 1fr;
@@ -724,33 +564,6 @@ aside .label {
   }
   .actions a:not(.cta) {
     min-height: 40px;
-  }
-  .journey {
-    margin-top: 65px;
-  }
-  .entry {
-    padding-left: 1.4em;
-  }
-  summary {
-    padding-block: 1.55em;
-  }
-  summary h3 {
-    font-size: 25px;
-  }
-  summary svg {
-    width: 22px;
-  }
-  .contact-grid {
-    margin-block: 38px;
-  }
-  footer {
-    padding-top: 60px;
-  }
-  .credits {
-    font-size: 0.78rem;
-  }
-  form {
-    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {

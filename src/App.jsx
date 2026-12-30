@@ -1,35 +1,12 @@
 import { MotionConfig } from "framer-motion";
-import { Plus } from "lucide-react";
+import Services from "./components/Services";
 import Hero, { Navigation } from "./components/Hero";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import { Label, Reveal, Ribbon } from "./components/Shared";
 import { skills } from "./components/Skills";
-import { experience } from "./components/Experience";
+import Experience from "./components/Experience";
 import { GITHUB_URL } from "./data/projects";
-
-const services = [
-  [
-    "Full-Stack Web Development",
-    "I build React and Next.js applications with authentication, data storage and real-time updates.",
-  ],
-  [
-    "Mobile App Development",
-    "I use Flutter and React Native with Expo to build cross-platform apps, including offline-first tools.",
-  ],
-  [
-    "SaaS Development",
-    "I design multi-tenant workspaces with role-based access, reporting and billing workflows.",
-  ],
-  [
-    "Backend & API Development",
-    "I build REST APIs with Node.js, Express, MongoDB and SQL, with validation and tests.",
-  ],
-  [
-    "UI/UX Implementation",
-    "I translate designs into responsive interfaces, from Photoshop assets to accessible components and motion.",
-  ],
-];
 
 function About() {
   return (
@@ -58,47 +35,6 @@ function About() {
   );
 }
 
-function Services() {
-  return (
-    <section className="wrap block-section" id="services">
-      <Label>Services</Label>
-      {services.map(([title, description], index) => (
-        <Reveal key={title}>
-          <details>
-            <summary>
-              <small>0{index + 1}</small>
-              <h3>{title}</h3>
-              <Plus aria-hidden />
-            </summary>
-            <p>{description}</p>
-          </details>
-        </Reveal>
-      ))}
-      <div className="split journey" id="experience">
-        <Label>Experience & Education</Label>
-        <div>
-          {experience.map((item) => (
-            <Reveal key={item.title} className="entry">
-              <small>
-                {item.date} · {item.company}
-              </small>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              {item.skills && (
-                <ul className="tags">
-                  {item.skills.map((skill) => (
-                    <li key={skill}>{skill}</li>
-                  ))}
-                </ul>
-              )}
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -111,6 +47,9 @@ export default function App() {
         <About />
         <Projects />
         <Services />
+        <div className="wrap pb-[clamp(85px,10vw,180px)]">
+          <Experience />
+        </div>
       </main>
       <Contact />
     </MotionConfig>

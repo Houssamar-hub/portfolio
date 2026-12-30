@@ -12,11 +12,13 @@
   "dependencies": {
     "@fontsource-variable/antonio": "^6.0.1",
     "@fontsource-variable/inter": "^6.0.2",
+    "@react-three/fiber": "^8.18.0",
     "framer-motion": "^10.16.4",
     "lucide-react": "^1.96.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-icons": "^5.7.0"
+    "react-icons": "^5.7.0",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.37",
