@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { animate, useReducedMotion } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
 import { GITHUB_URL, portfolio } from "../data/projects";
-import portrait from "../assets/portrait.webp";
+import SkillsOrbit from "./SkillsOrbit";
 import { CTA, Label, Ribbon } from "./Shared";
 
 const sections = ["Home", "About", "Projects", "Services", "Contact"];
@@ -127,14 +127,7 @@ export default function Hero() {
             ))}
           </h1>
         </div>
-        <img
-          className="portrait"
-          alt="Rim-lit silhouette of Houssam Elarsaoui"
-          src={portrait}
-          width="1086"
-          height="1448"
-          fetchpriority="high"
-        />
+        <SkillsOrbit />
         <div className="hero-info wrap">
           <div>
             <Label>Available for opportunities</Label>

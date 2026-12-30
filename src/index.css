@@ -297,24 +297,15 @@ h1 {
   justify-content: space-between;
 }
 h1 svg {
-  width: 36%;
+  width: 31%;
   overflow: visible;
+  transform: scaleY(1.16);
+  transform-origin: top;
 }
 h1 text {
   font: 500 163px var(--display);
   letter-spacing: -7px;
   fill: var(--paper);
-}
-.portrait {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  translate: var(--shift, 0) 0;
-  transition: translate 0.7s ease-out;
-  height: auto;
-  mask-image: linear-gradient(black 61%, transparent 100%);
-  animation: enter 1.1s both;
 }
 @keyframes enter {
   from {
@@ -807,11 +798,6 @@ aside .label {
   transform: none;
 }
 @media (min-width: 761px) {
-  .portrait {
-    top: 13%;
-    bottom: auto;
-    width: 36%;
-  }
   .scene {
     height: clamp(max(650px, 55vw), 90svh, max(690px, 62vw));
   }
@@ -822,9 +808,6 @@ aside .label {
   }
   nav a {
     padding-inline: 0.8em;
-  }
-  .portrait {
-    width: 37%;
   }
   .hero-info p {
     max-width: 24ch;
@@ -897,11 +880,7 @@ aside .label {
   }
   h1 svg {
     width: 49%;
-  }
-  .portrait {
-    top: calc(104px + 17vw);
-    width: min(79%, 445px);
-    bottom: auto;
+    transform: none;
   }
   .hero-info {
     bottom: 24px;
