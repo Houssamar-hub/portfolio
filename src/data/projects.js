@@ -66,18 +66,18 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import nexomanagerImg from "../assets/projects/nexomanager.jpg";
-import sanadImg from "../assets/projects/sanad.jpg";
-import nexoraImg from "../assets/projects/nexora.jpg";
-import imaraImg from "../assets/projects/imara360.jpg";
-import reserverImg from "../assets/projects/reserverdark.jpg";
-import olivemillImg from "../assets/projects/olivemill.jpg";
-import kenznaImg from "../assets/projects/kenzna.jpg";
-import warehouseImg from "../assets/projects/warehouseos.jpg";
-import storeImg from "../assets/store.png";
-import carImg from "../assets/locationVoiture.png";
-import healthcareImg from "../assets/healthcare.png";
-import expenseImg from "../assets/ExpenseTracker.png";
+import nexomanagerImg from "../assets/projects/nexomanager.webp";
+import sanadImg from "../assets/projects/sanad.webp";
+import nexoraImg from "../assets/projects/nexora.webp";
+import imaraImg from "../assets/projects/imara360.webp";
+import reserverImg from "../assets/projects/reserverdark.webp";
+import olivemillImg from "../assets/projects/olivemill.webp";
+import kenznaImg from "../assets/projects/kenzna.webp";
+import warehouseImg from "../assets/projects/warehouseos.webp";
+import storeImg from "../assets/store.webp";
+import carImg from "../assets/locationVoiture.webp";
+import healthcareImg from "../assets/healthcare.webp";
+import expenseImg from "../assets/ExpenseTracker.webp";
 
 export const GITHUB_USER = "Houssamar-hub";
 export const GITHUB_URL = `https://github.com/${GITHUB_USER}`;
@@ -86,6 +86,7 @@ const repo = (name) => `${GITHUB_URL}/${name}`;
 export const featuredProjects = [
   {
     title: "NexoManager",
+    category: "SaaS / ERP",
     icon: GraduationCap,
     tagline: "Multi-tenant SaaS for learning centers",
     description:
@@ -104,6 +105,7 @@ export const featuredProjects = [
   },
   {
     title: "SANAD · Dar Aman",
+    category: "Mobile",
     icon: HeartHandshake,
     tagline: "Humanitarian platform with an AI voice assistant",
     description:
@@ -388,4 +390,5 @@ export const projects = [
   },
 ];
 
-export const categories = ["All", ...new Set(projects.map((p) => p.category))];
+export const portfolio = [...featuredProjects, ...projects];
+export const categories = ["All", ...new Set(portfolio.map((p) => p.category))];

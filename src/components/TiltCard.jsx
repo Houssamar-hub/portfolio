@@ -1,7 +1,12 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 // Card that tilts in 3D following the cursor, with a moving light glare.
-export const TiltCard = ({ children, className = "", intensity = 12, ...rest }) => {
+export const TiltCard = ({
+  children,
+  className = "",
+  intensity = 12,
+  ...rest
+}) => {
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
   const springX = useSpring(x, { stiffness: 200, damping: 20 });
@@ -12,7 +17,8 @@ export const TiltCard = ({ children, className = "", intensity = 12, ...rest }) 
   const glareY = useTransform(springY, [0, 1], ["0%", "100%"]);
   const glare = useTransform(
     [glareX, glareY],
-    ([gx, gy]) => `radial-gradient(circle at ${gx} ${gy}, rgba(255,255,255,0.18), transparent 55%)`,
+    ([gx, gy]) =>
+      `radial-gradient(circle at ${gx} ${gy}, rgba(255,255,255,0.18), transparent 55%)`,
   );
 
   const handleMove = (e) => {
@@ -26,7 +32,7 @@ export const TiltCard = ({ children, className = "", intensity = 12, ...rest }) 
   };
 
   return (
-    <div style={{ perspective: 1200 }} className="h-full">
+    <div style={{ perspective: 1200 }}>
       <motion.div
         onMouseMove={handleMove}
         onMouseLeave={reset}
